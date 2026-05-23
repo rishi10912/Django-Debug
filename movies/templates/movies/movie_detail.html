@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Details</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        .detail-section { margin: 20px 0; }
+        .reviews { border: 1px solid #ccc; padding: 10px; margin-top: 20px; }
+        .review { background: #f5f5f5; padding: 10px; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h1>{{ movie.title }}</h1>
+    
+    <div class="detail-section">
+        <p><strong>Director:</strong> {{ movie.director }}</p>
+        <p><strong>Release Date:</strong> {{ movie.release_date }}</p>
+        <p><strong>Runtime:</strong> {{ movie.runtime }} minutes</p>
+        <p><strong>Rating:</strong> {{ movie.rating }}/10</p>
+    </div>
+    
+    <div class="detail-section">
+        <h3>Description</h3>
+        <p>{{ movie.description }}</p>
+    </div>
+    
+    <div class="detail-section">
+        <h3>Genres</h3>
+        <!-- BUG -->
+        <p>{{ movie.genres.all.first.name }}</p>
+    </div>
+    
+    <div class="detail-section">
+        <h3>Cast</h3>
+        {% for actor in movie.cast %}
+            <p>- {{ actor.name }}</p>
+        {% empty %}
+            <p>No cast information available</p>
+        {% endfor %}
+    </div>
+    
+    <div class="reviews">
+        <h3>Reviews ({{ reviews.count }})</h3>
+        {% for review in reviews %}
+        <div class="review">
+            <!-- BUG -->
+            <p><strong>{{ review.user }}</strong> - Rating: {{ review.rating }}/10</p>
+            <p>{{ review.comment }}</p>
+        </div>
+        {% empty %}
+            <p>No reviews yet.</p>
+        {% endfor %}
+    </div>
+    
+    <p><a href="{% url 'movies:movie_list' %}">Back to Movies</a></p>
+</body>
+</html>

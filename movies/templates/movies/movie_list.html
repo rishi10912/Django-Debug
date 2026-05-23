@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Database - All Movies</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        .movie-card { border: 1px solid #ddd; padding: 10px; margin: 10px 0; }
+        .movie-title { font-weight: bold; font-size: 18px; }
+        .movie-rating { color: #ff9800; }
+    </style>
+</head>
+<body>
+    <h1>Movie Database</h1>
+    <p><a href="{% url 'movies:movie_search' %}">Search Movies</a></p>
+    
+    <h2>All Movies ({{ movie_count }})</h2>
+    
+    {% if movies %}
+        {% for movie in movies %}
+        <div class="movie-card">
+            <div class="movie-title">{{ movie.title }}</div>
+            <!-- BUG -->
+            <div class="movie-rating">Rating: {{ movie.rating.stars }} / 10</div>
+            <p>Director: {{ movie.director }}</p>
+            <p>Release Date: {{ movie.release_date }}</p>
+            <a href="{% url 'movies:movie_detail' movie.id %}">View Details</a>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>No movies found.</p>
+    {% endif %}
+</body>
+</html>

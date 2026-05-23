@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Movies</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        .search-form { background: #f5f5f5; padding: 20px; margin-bottom: 20px; }
+        .movie-card { border: 1px solid #ddd; padding: 10px; margin: 10px 0; }
+        .movie-title { font-weight: bold; font-size: 18px; }
+    </style>
+</head>
+<body>
+    <h1>Search Movies</h1>
+    
+    <div class="search-form">
+        <form method="get">
+            {{ form.as_p }}
+            <button type="submit">Search</button>
+        </form>
+    </div>
+    
+    {% if search_term %}
+        <h2>Results for "{{ search_term }}" ({{ movie_count }})</h2>
+        
+        {% if movies %}
+            {% for movie in movies %}
+            <div class="movie-card">
+                <div class="movie-title">{{ movie.title }}</div>
+                <p>Director: {{ movie.director }}</p>
+                <p>Rating: {{ movie.rating }}/10</p>
+                <p>Release Date: {{ movie.release_date }}</p>
+                <a href="{% url 'movies:movie_detail' movie.id %}">View Details</a>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p>No movies found matching "{{ search_term }}".</p>
+            <!-- BUG -->
+            <p>Try searching for something else. We have 10 movies in our database.</p>
+        {% endif %}
+    {% else %}
+        <p>Enter a search term above.</p>
+    {% endif %}
+    
+    <p><a href="{% url 'movies:movie_list' %}">View All Movies</a></p>
+</body>
+</html>
